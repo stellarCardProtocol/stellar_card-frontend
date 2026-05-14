@@ -23,6 +23,7 @@ export async function GET(_req: NextRequest) {
     signal: AbortSignal.timeout(10000),
   });
 
+  // Preserve upstream status even when it returns a non-JSON error body.
   const data = await upstream.json().catch(() => ({}));
   return NextResponse.json(data, { status: upstream.status });
 }
